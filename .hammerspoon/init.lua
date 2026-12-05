@@ -208,6 +208,27 @@ Mpc_tap = hs.eventtap.new({ hs.eventtap.event.types.systemDefined }, function(ev
 end)
 Mpc_tap:start()
 
+-- Some omniwm hacks
+local omniwmctl = "/opt/homebrew/bin/omniwmctl"
+local main_workspace_id = 1
+local full_workspace_id = 2
+local toggle_maximized = function()
+   local workspace_id_str, ok, _, _ = hs.execute(omniwmctl ..
+      " query focused-window | jq -e '.result.payload.window.workspace.number'")
+   local workspace_id = tonumber(workspace_id_str)
+   if not ok then
+      hs.alert("Failed to get focused window")
+      return
+   end
+   local target_workspace_id = full_workspace_id
+   if workspace_id == full_workspace_id then
+      target_workspace_id = main_workspace_id
+   end
+   _, ok, _, _ = hs.execute(omniwmctl .. " command move-to-workspace " .. target_workspace_id)
+   if not ok then hs.alert("Failed to move window") end
+end
+Wm.bind({ "cmd" }, "m", toggle_maximized)
+
 -- Spoon for LSP support
 hs.loadSpoon("EmmyLua")
 
