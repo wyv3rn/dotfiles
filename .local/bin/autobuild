@@ -229,8 +229,8 @@ elif [ -f build.py ]; then
             exit -1
         fi
         ssh $host "cd autobuild/${cwd}; find ./${subdir}/results/${sim_config}/ -name '*.sca' -or -name '*.vec' | xargs -s 2000000 binaries/bin/opp_scavetool export -o ./${subdir}/results/${sim_config}/results.json"
-        mkdir -p ${subdir}/results/${sim_config}
-        scp ${host}:autobuild/${cwd}/${subdir}/results/${sim_config}/results.json ${subdir}/results/${sim_config}/results.json
+        mkdir -p ./${subdir}/results/${sim_config}
+        scp ${host}:autobuild/${cwd}/${subdir}/results/${sim_config}/results.json ./${subdir}/results/${sim_config}/results.json
     elif [ "$mode" == "run-n-scave" ]; then
         ini=$(find_ini $subdir)
         echo "Deleting old results first"
