@@ -75,6 +75,18 @@ end)
 -- Monitors
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
+   output   = "DP-1",
+   mode     = "preferred",
+   position = "auto",
+   scale    = 1.33,
+})
+hl.monitor({
+   output   = "HDMI-A-1",
+   mode     = "preferred",
+   position = "auto",
+   scale    = 1.33,
+})
+hl.monitor({
    output   = "",
    mode     = "preferred",
    position = "auto",
