@@ -83,6 +83,8 @@ end
 local clear = function()
    vim.cmd.nohlsearch()
    vim.snippet.stop()
+   local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+   vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
 end
 
 -- Avoid anonymous function boilerplate while mapping complex vim.cmd
