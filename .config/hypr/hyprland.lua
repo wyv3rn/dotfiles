@@ -3,14 +3,30 @@ local hl = hl
 local main_ws = 1
 local max_ws = 2
 local mail_ws = 3
+local secondary_ws = 4
 
 -- helpers
 local function focus_app(class)
-   -- TODO multiple windows of the same class
-   local window = hl.get_window("class:.*" .. class .. ".*")
-   if window then
-      hl.dispatch(hl.dsp.focus({ window = window }))
+   local current = hl.get_active_window()
+   local cycle_within = current and current.class == class
+   local candidates = hl.get_windows({ class = class })
+   if #candidates == 0 then
+      return
    end
+   local target = nil
+   if cycle_within then
+      -- deterministic cycle
+      for i, win in ipairs(candidates) do
+         if win == current then
+            target = candidates[(i % #candidates) + 1]
+         end
+      end
+   else
+      -- back to most recently focused
+      table.sort(candidates, function(a, b) return a.focus_history_id < b.focus_history_id end)
+      target = candidates[1]
+   end
+   hl.dispatch(hl.dsp.focus({ window = target }))
 end
 
 local function focus_app_fun(class)
@@ -64,7 +80,7 @@ local function stack(direction)
    ungroup_pseudogroups()
 end
 
-hl.on("window.open", function(w)
+hl.on("window.open", function(_)
    hl.dispatch(hl.dsp.window.move({ out_of_group = true }))
 end)
 
@@ -176,6 +192,7 @@ hl.config({
 hl.workspace_rule({ workspace = max_ws, layout = "monocle" })
 
 -- Input
+-- TODO for alpha, we need nodeadkeys as variant here
 hl.config({
    input = {
       kb_layout    = "de",
@@ -278,8 +295,8 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 
 -- App switching
 hl.bind(mainMod .. " + T", focus_app_fun("Alacritty"))
-hl.bind(mainMod .. " + N", focus_app_fun("qutebrowser"))
-hl.bind(mainMod .. " + R", focus_app_fun("zathura"))
+hl.bind(mainMod .. " + N", focus_app_fun("org.qutebrowser.qutebrowser"))
+hl.bind(mainMod .. " + R", focus_app_fun("org.pwmt.zathura"))
 
 -- Windows and workspaces
 -- See https://wiki.hypr.land/configuring/core/rules/
