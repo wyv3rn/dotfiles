@@ -111,8 +111,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal = "alacritty"
--- local menu = "rofi -show combi -modes combi -combi-modes \"window,drun\" -matching fuzzy -show-icons"
-local menu = "noctalia msg panel-toggle launcher"
+local menu = "LC_ALL=\"C\" rofi -show combi -modes combi -combi-modes \"window,drun\" -matching fuzzy -show-icons"
 local lock = "noctalia msg session lock"
 
 -- Autostart
