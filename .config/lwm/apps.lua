@@ -4,7 +4,7 @@ function m.init(lwm)
    local apps = {}
    apps.browser = "qutebrowser"
    apps.alt_browser = "Brave"
-   apps.pdf_viewer = "Preview"
+   apps.pdf_viewer = "zathura"
    apps.terminal = "Alacritty"
    apps.mail_client = "Thunderbird"
    apps.smerge = "Sublime Merge"
@@ -15,7 +15,6 @@ function m.init(lwm)
 
    if lwm:os() == "linux" then
       apps.alt_browser = "Chromium"
-      apps.pdf_viewer = "zathura"
       apps.smerge = "Sublime_merge"
       apps.drawio = "draw-io"
       apps.xournalpp = "xournalpp"
